@@ -3,6 +3,7 @@ package com.github.mattque04.hakatonproba.ui
 import com.github.mattque04.hakatonproba.openai.OpenAi
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.Task
+import com.intellij.openapi.project.ProjectManager
 import com.openai.models.ChatModel
 import java.awt.BorderLayout
 import java.awt.FlowLayout
@@ -45,7 +46,7 @@ class ChatView(
     fun addUserMessage(string: String) {
         historyView.append("$string\n")
         object : Task.Backgroundable(
-            GlobalVariables.selectedElement!!.project, "My Background Job", false
+            ProjectManager.getInstance().openProjects.firstOrNull()!!, "My Background Job", false
         ) {
             override fun run(indicator: ProgressIndicator) {
                 var resp = OpenAi().call(
